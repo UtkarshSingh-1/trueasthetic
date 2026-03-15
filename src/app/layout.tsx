@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { clinicInfo } from "@/lib/site-data";
+import { AssistantShell } from "@/components/sections/assistant-shell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,24 +18,32 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "TRUE Aesthetic | Refined. Natural. You.",
-  description: "Premium luxury aesthetic clinic specializing in Botox, fillers, skin rejuvenation, and anti-aging treatments. Experience natural beauty enhancement with expert medical care.",
-  keywords: ["aesthetic clinic", "Botox", "dermal fillers", "lip enhancement", "skin rejuvenation", "PRP", "anti-aging", "luxury clinic"],
-  authors: [{ name: "TRUE Aesthetic" }],
+  title: `${clinicInfo.name} | Skin, Hair, and Laser Clinic`,
+  description:
+    "Skin Solutions provides skin, hair, laser, facial, and stretch mark consultations in Swaroop Nagar, Kanpur.",
+  keywords: [
+    "Skin Solutions",
+    "skin clinic kanpur",
+    "laser hair reduction",
+    "facial",
+    "stretch mark treatment",
+    "skin consultation",
+  ],
+  authors: [{ name: clinicInfo.name }],
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "TRUE Aesthetic | Refined. Natural. You.",
-    description: "Premium luxury aesthetic clinic for natural beauty enhancement",
-    url: "https://trueaesthetic.com",
-    siteName: "TRUE Aesthetic",
+    title: `${clinicInfo.name} | Skin, Hair, and Laser Clinic`,
+    description: clinicInfo.heroTagline,
+    url: "https://skinsolutions.example",
+    siteName: clinicInfo.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TRUE Aesthetic | Refined. Natural. You.",
-    description: "Premium luxury aesthetic clinic for natural beauty enhancement",
+    title: `${clinicInfo.name} | Skin, Hair, and Laser Clinic`,
+    description: clinicInfo.heroTagline,
   },
 };
 
@@ -47,8 +57,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} antialiased bg-background text-foreground`}
       >
-        {children}
-        <Toaster />
+        <AssistantShell>
+          {children}
+          <Toaster />
+        </AssistantShell>
       </body>
     </html>
   );

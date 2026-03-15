@@ -3,77 +3,44 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import {
-  ArrowRight,
-  Check,
-  Sparkles,
-  Waves,
-  Droplets,
-  Heart,
-  WandSparkles,
-  Sun,
-  Flower2,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { LuxuryButton } from "@/components/ui/luxury-button";
+import { services } from "@/lib/site-data";
 
-interface Concern {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  treatments: string[];
-  description: string;
-}
-
-const concerns: Concern[] = [
+const goals = [
   {
-    id: "wrinkles",
-    label: "Wrinkles",
-    icon: Waves,
-    treatments: ["Botox", "Dermal Fillers", "Skin Rejuvenation"],
-    description: "Smooth fine lines and wrinkles while maintaining natural facial expressions.",
+    id: "glow",
+    label: "Glow & Hydration",
+    description: "For dull or dehydrated skin that needs brightness and a fresh finish.",
+    serviceSlugs: ["hydrafacial", "chemical-peel", "skin-consultation"],
   },
   {
-    id: "volume",
-    label: "Volume Loss",
-    icon: Droplets,
-    treatments: ["Dermal Fillers", "Facial Contouring", "PRP Therapy"],
-    description: "Restore youthful volume to cheeks, temples, and other areas of the face.",
+    id: "marks",
+    label: "Stretch Marks",
+    description: "For visible texture concerns on the body that need progressive treatment planning.",
+    serviceSlugs: ["stretch-mark-treatment", "skin-consultation"],
   },
   {
-    id: "lips",
-    label: "Lips",
-    icon: Heart,
-    treatments: ["Lip Enhancement", "Dermal Fillers", "PRP Therapy"],
-    description: "Achieve naturally fuller, hydrated lips with perfect proportions.",
+    id: "hair",
+    label: "Hair Reduction",
+    description: "For unwanted hair and long-term laser maintenance support.",
+    serviceSlugs: ["laser-hair-reduction", "skin-consultation"],
   },
   {
-    id: "acne",
-    label: "Acne Scars",
-    icon: WandSparkles,
-    treatments: ["Skin Rejuvenation", "PRP Therapy", "Microneedling"],
-    description: "Reduce the appearance of acne scarring and improve skin texture.",
-  },
-  {
-    id: "pigmentation",
-    label: "Pigmentation",
-    icon: Sun,
-    treatments: ["Skin Rejuvenation", "Chemical Peels", "Laser Therapy"],
-    description: "Even out skin tone and reduce sun spots, age spots, and melasma.",
-  },
-  {
-    id: "quality",
-    label: "Skin Quality",
-    icon: Flower2,
-    treatments: ["PRP Therapy", "Skin Rejuvenation", "Medical Skincare"],
-    description: "Improve overall skin texture, tone, and radiance for a healthy glow.",
+    id: "ageing",
+    label: "Ageing Support",
+    description: "For fine lines, skin texture change, and long-term skin quality care.",
+    serviceSlugs: ["anti-ageing-treatment", "hydrafacial", "skin-consultation"],
   },
 ];
 
 export function TreatmentSelector() {
-  const [selectedConcern, setSelectedConcern] = useState<string | null>(null);
-
-  const activeConcern = concerns.find((c) => c.id === selectedConcern);
+  const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
+  const activeGoal = goals.find((goal) => goal.id === selectedGoal);
+  const recommendedServices = services.filter((service) =>
+    activeGoal?.serviceSlugs.includes(service.slug)
+  );
 
   return (
     <section className="py-24 bg-white relative overflow-hidden">
@@ -91,45 +58,37 @@ export function TreatmentSelector() {
             Personalized Care
           </span>
           <h2 className="text-4xl md:text-5xl font-serif text-[#2C2C2C] mb-4">
-            Choose Your Concern
+            Choose Your Main Concern
           </h2>
           <p className="max-w-2xl mx-auto text-[#6B6B6B] text-lg">
-            Select your primary concern to discover the treatments we recommend for your unique needs.
+            Start with what matters most to you and we will guide you to the most relevant service page.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-12">
-          {concerns.map((concern, index) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          {goals.map((goal, index) => (
             <motion.button
-              key={concern.id}
+              key={goal.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              onClick={() => setSelectedConcern(concern.id)}
+              onClick={() => setSelectedGoal(goal.id)}
               className={cn(
-                "relative p-4 sm:p-6 rounded-2xl border-2 transition-all duration-300 text-center group min-h-[140px] flex flex-col items-center justify-center",
-                selectedConcern === concern.id
+                "relative p-5 sm:p-6 rounded-2xl border-2 transition-all duration-300 text-left min-h-[180px]",
+                selectedGoal === goal.id
                   ? "border-[#C9A86C] bg-[#C9A86C]/5 shadow-lg"
                   : "border-[#E8DDD4] bg-white hover:border-[#C9A86C]/50 hover:shadow-md"
               )}
             >
-              <span className="mb-3 block">
-                <concern.icon className="w-8 h-8 text-[#C9A86C]" />
-              </span>
-              <span
-                className={cn(
-                  "font-medium transition-colors text-sm sm:text-base leading-tight text-center break-words",
-                  selectedConcern === concern.id ? "text-[#C9A86C]" : "text-[#2C2C2C]"
-                )}
-              >
-                {concern.label}
-              </span>
+              <Sparkles className="w-8 h-8 text-[#C9A86C] mb-4" />
+              <h3 className="font-serif text-xl text-[#2C2C2C] mb-3">{goal.label}</h3>
+              <p className="text-sm text-[#6B6B6B] leading-relaxed">{goal.description}</p>
 
-              {selectedConcern === concern.id && (
+              {selectedGoal === goal.id && (
                 <motion.div
                   layoutId="activeIndicator"
-                  className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#C9A86C] flex items-center justify-center"
+                  className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-[#C9A86C] flex items-center justify-center"
                 >
                   <Check className="w-4 h-4 text-white" />
                 </motion.div>
@@ -139,9 +98,9 @@ export function TreatmentSelector() {
         </div>
 
         <AnimatePresence mode="wait">
-          {activeConcern && (
+          {activeGoal ? (
             <motion.div
-              key={activeConcern.id}
+              key={activeGoal.id}
               initial={{ opacity: 0, y: 20, height: 0 }}
               animate={{ opacity: 1, y: 0, height: "auto" }}
               exit={{ opacity: 0, y: -20, height: 0 }}
@@ -151,40 +110,37 @@ export function TreatmentSelector() {
               <div className="bg-gradient-to-br from-[#F5F0EB] to-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-lg border border-[#E8DDD4]">
                 <div className="flex flex-col lg:flex-row items-start gap-8">
                   <div className="lg:w-1/2">
-                    <div className="flex items-center gap-3 mb-4">
-                      <activeConcern.icon className="w-9 h-9 text-[#C9A86C]" />
-                      <h3 className="text-2xl font-serif text-[#2C2C2C]">{activeConcern.label}</h3>
-                    </div>
+                    <h3 className="text-2xl font-serif text-[#2C2C2C] mb-4">{activeGoal.label}</h3>
                     <p className="text-[#6B6B6B] text-base sm:text-lg leading-relaxed mb-6">
-                      {activeConcern.description}
+                      {activeGoal.description}
                     </p>
-
                     <div className="flex items-center gap-2 text-[#C9A86C] font-medium">
                       <Sparkles className="w-5 h-5" />
-                      <span>Recommended Treatments</span>
+                      <span>Recommended next steps</span>
                     </div>
                   </div>
 
                   <div className="lg:w-1/2 w-full">
                     <div className="space-y-4">
-                      {activeConcern.treatments.map((treatment, index) => (
-                        <motion.div
-                          key={treatment}
-                          initial={{ opacity: 0, x: 20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.3, delay: index * 0.1 }}
-                          className="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group gap-3"
+                      {recommendedServices.map((service, index) => (
+                        <Link
+                          key={service.slug}
+                          href={`/services/${service.slug}`}
+                          className="flex items-center justify-between bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow group gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-10 h-10 rounded-full bg-[#C9A86C]/10 flex items-center justify-center shrink-0">
                               <span className="text-[#C9A86C] font-medium">{index + 1}</span>
                             </div>
-                            <span className="font-medium text-[#2C2C2C] group-hover:text-[#C9A86C] transition-colors break-words">
-                              {treatment}
-                            </span>
+                            <div className="min-w-0">
+                              <span className="font-medium text-[#2C2C2C] group-hover:text-[#C9A86C] transition-colors block">
+                                {service.name}
+                              </span>
+                              <span className="text-sm text-[#6B6B6B] block truncate">{service.summary}</span>
+                            </div>
                           </div>
                           <ArrowRight className="w-5 h-5 text-[#C9A86C] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                        </motion.div>
+                        </Link>
                       ))}
                     </div>
 
@@ -194,24 +150,22 @@ export function TreatmentSelector() {
                       transition={{ duration: 0.3, delay: 0.4 }}
                       className="mt-6"
                     >
-                      <LuxuryButton variant="primary" className="w-full justify-center">
-                        Book Consultation
-                        <ArrowRight className="w-5 h-5" />
-                      </LuxuryButton>
+                      <Link href="/book">
+                        <LuxuryButton variant="primary" className="w-full justify-center">
+                          Book Consultation
+                          <ArrowRight className="w-5 h-5" />
+                        </LuxuryButton>
+                      </Link>
                     </motion.div>
                   </div>
                 </div>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {!selectedConcern && (
+          ) : (
             <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center py-12">
               <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5F0EB] text-[#6B6B6B] text-sm sm:text-base">
                 <span className="animate-pulse w-2 h-2 rounded-full bg-[#C9A86C]" />
-                <span>Select a concern above to see recommended treatments</span>
+                <span>Select a concern above to see recommended service pages</span>
               </div>
             </motion.div>
           )}

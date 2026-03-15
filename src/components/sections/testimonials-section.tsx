@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Star, Play, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Quote, Star } from "lucide-react";
 import { LuxuryButton } from "@/components/ui/luxury-button";
+import { clinicInfo } from "@/lib/site-data";
 
 interface Testimonial {
   id: string;
@@ -12,59 +13,53 @@ interface Testimonial {
   treatment: string;
   rating: number;
   quote: string;
-  image: string;
 }
 
 const testimonials: Testimonial[] = [
   {
     id: "1",
-    name: "Emma W.",
-    age: "42",
-    treatment: "Botox & Fillers",
+    name: "Neha S.",
+    age: "29",
+    treatment: "Hydrafacial",
     rating: 5,
     quote:
-      "Dr. Mitchell understood exactly what I wanted: natural results that make me look refreshed, not done. I have been coming back for 3 years now.",
-    image: "/images/testimonial-1.png",
+      "The team explained everything clearly and my skin looked fresh right after the session. The clinic felt very clean and comfortable.",
   },
   {
     id: "2",
-    name: "Sarah T.",
-    age: "35",
-    treatment: "Lip Enhancement",
+    name: "Ritika P.",
+    age: "33",
+    treatment: "Chemical Peel",
     rating: 5,
     quote:
-      "Finally found a practitioner who listens. My lips look perfectly balanced and natural. The attention to detail is exceptional.",
-    image: "/images/testimonial-2.png",
+      "I came in for pigmentation concerns and got practical advice instead of confusion. The consultation made it easy to choose the right treatment.",
   },
   {
     id: "3",
-    name: "James M.",
-    age: "48",
-    treatment: "Skin Rejuvenation",
+    name: "Aman V.",
+    age: "31",
+    treatment: "Laser Hair Reduction",
     rating: 5,
     quote:
-      "As a man, I was nervous about aesthetic treatments. The team made me feel comfortable, and the results are subtle yet transformative.",
-    image: "/images/testimonial-3.png",
+      "Booking was smooth, the staff was polite, and the session was handled professionally. I appreciated how clearly the process was explained.",
   },
   {
     id: "4",
-    name: "Rebecca L.",
-    age: "52",
-    treatment: "PRP Therapy",
+    name: "Pooja K.",
+    age: "36",
+    treatment: "Stretch Mark Treatment",
     rating: 5,
     quote:
-      "The PRP treatment has completely transformed my skin texture. It is smoother, brighter, and I have never felt more confident.",
-    image: "/images/testimonial-4.png",
+      "I liked that they set realistic expectations and gave me a treatment plan instead of promising instant results.",
   },
   {
     id: "5",
-    name: "Amanda K.",
-    age: "38",
-    treatment: "Facial Contouring",
+    name: "Simran A.",
+    age: "27",
+    treatment: "Skin Consultation",
     rating: 5,
     quote:
-      "TRUE Aesthetic has redefined what aesthetic medicine should be. Luxurious experience, medical expertise, and beautiful results.",
-    image: "/images/testimonial-5.png",
+      `${clinicInfo.name} was easy to reach, and the WhatsApp follow-up made the whole experience feel very supportive.`,
   },
 ];
 
@@ -106,9 +101,7 @@ function TestimonialCard({
         </div>
         <div>
           <p className="font-medium text-[#2C2C2C]">{testimonial.name}</p>
-          <p className="text-sm text-[#6B6B6B]">
-            Age {testimonial.age} • {testimonial.treatment}
-          </p>
+          <p className="text-sm text-[#6B6B6B]">Age {testimonial.age} - {testimonial.treatment}</p>
         </div>
       </div>
     </motion.div>
@@ -118,17 +111,10 @@ function TestimonialCard({
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const visibleDesktop = useMemo(() => {
-    return [0, 1, 2].map((offset) => testimonials[(activeIndex + offset) % testimonials.length]);
-  }, [activeIndex]);
-
-  const nextTestimonial = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  const visibleDesktop = useMemo(
+    () => [0, 1, 2].map((offset) => testimonials[(activeIndex + offset) % testimonials.length]),
+    [activeIndex]
+  );
 
   return (
     <section className="py-24 bg-[#F5F0EB] relative overflow-hidden">
@@ -147,7 +133,7 @@ export function TestimonialsSection() {
           </span>
           <h2 className="text-4xl md:text-5xl font-serif text-[#2C2C2C] mb-4">Real Experiences</h2>
           <p className="max-w-2xl mx-auto text-[#6B6B6B] text-lg">
-            Discover why our patients trust TRUE Aesthetic for their aesthetic journey.
+            Discover why clients trust {clinicInfo.name} for consultation-led skin, hair, and laser care.
           </p>
         </motion.div>
 
@@ -170,7 +156,7 @@ export function TestimonialsSection() {
 
           <div className="flex justify-center items-center gap-4 mt-10">
             <button
-              onClick={prevTestimonial}
+              onClick={() => setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
               className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-[#C9A86C] hover:text-white transition-colors"
               aria-label="Previous testimonial"
             >
@@ -191,7 +177,7 @@ export function TestimonialsSection() {
             </div>
 
             <button
-              onClick={nextTestimonial}
+              onClick={() => setActiveIndex((prev) => (prev + 1) % testimonials.length)}
               className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-[#C9A86C] hover:text-white transition-colors"
               aria-label="Next testimonial"
             >
@@ -217,7 +203,7 @@ export function TestimonialsSection() {
                 <Play className="w-7 h-7 sm:w-8 sm:h-8 text-white ml-1" />
               </motion.button>
               <p className="text-[#4A4A4A] font-medium">Watch Patient Stories</p>
-              <p className="text-[#6B6B6B] text-sm mt-1">Real results, real experiences</p>
+              <p className="text-[#6B6B6B] text-sm mt-1">Real feedback from clinic visitors</p>
             </div>
 
             <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/80 backdrop-blur-sm text-xs font-medium text-[#4A4A4A]">

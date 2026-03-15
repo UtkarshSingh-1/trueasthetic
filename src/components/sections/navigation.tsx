@@ -4,13 +4,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { clinicInfo } from "@/lib/site-data";
 
 const navLinks = [
-  { label: "Treatments", href: "#treatments" },
-  { label: "Results", href: "#results" },
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Membership", href: "#membership" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Book", href: "/book" },
 ];
 
 export function Navigation() {
@@ -42,7 +44,7 @@ export function Navigation() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <a href="#" className="flex items-center gap-2 sm:gap-3 group min-w-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
               <div className={cn(
                 "w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors duration-300 shrink-0",
                 isScrolled ? "bg-[#C9A86C]" : "bg-white/20 backdrop-blur-sm"
@@ -51,24 +53,24 @@ export function Navigation() {
                   "font-serif text-base sm:text-lg transition-colors duration-300",
                   isScrolled ? "text-white" : "text-[#C9A86C]"
                 )}>
-                  T
+                  S
                 </span>
               </div>
               <span className={cn(
                 "font-serif text-lg sm:text-xl transition-colors duration-300 whitespace-nowrap",
                 isScrolled ? "text-[#2C2C2C]" : "text-[#2C2C2C]"
               )}>
-                <span className="sm:hidden">TRUE</span>
+                <span className="sm:hidden">Skin</span>
                 <span className="hidden sm:inline">
-                  TRUE <span className="text-[#C9A86C]">Aesthetic</span>
+                  Skin <span className="text-[#C9A86C]">Solutions</span>
                 </span>
               </span>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
                   className={cn(
@@ -77,34 +79,38 @@ export function Navigation() {
                   )}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="tel:+442012345678"
+              <Link
+                href={clinicInfo.telHref}
                 className={cn(
                   "flex items-center gap-2 text-sm font-medium transition-colors duration-300 hover:text-[#C9A86C]",
                   isScrolled ? "text-[#4A4A4A]" : "text-[#4A4A4A]"
                 )}
               >
                 <Phone className="w-4 h-4" />
-                <span>+44 20 1234 5678</span>
-              </a>
-              <motion.button
+                <span>{clinicInfo.phone}</span>
+              </Link>
+              <motion.div
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={cn(
-                  "px-5 py-2.5 rounded-full font-medium transition-all duration-300",
-                  isScrolled
-                    ? "bg-[#C9A86C] text-white hover:bg-[#A8894F]"
-                    : "bg-[#2C2C2C] text-white hover:bg-[#4A4A4A]"
-                )}
               >
-                Book Now
-              </motion.button>
+                <Link
+                  href="/book"
+                  className={cn(
+                    "block px-5 py-2.5 rounded-full font-medium transition-all duration-300",
+                    isScrolled
+                      ? "bg-[#C9A86C] text-white hover:bg-[#A8894F]"
+                      : "bg-[#2C2C2C] text-white hover:bg-[#4A4A4A]"
+                  )}
+                >
+                  Book Now
+                </Link>
+              </motion.div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -146,7 +152,7 @@ export function Navigation() {
                 {/* Close button */}
                 <div className="flex items-center justify-between mb-8">
                   <span className="font-serif text-xl text-[#2C2C2C]">
-                    TRUE <span className="text-[#C9A86C]">Aesthetic</span>
+                    Skin <span className="text-[#C9A86C]">Solutions</span>
                   </span>
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -159,17 +165,20 @@ export function Navigation() {
                 {/* Navigation Links */}
                 <nav className="space-y-4 mb-8">
                   {navLinks.map((link, index) => (
-                    <motion.a
+                    <motion.div
                       key={link.label}
-                      href={link.href}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-3 text-lg text-[#2C2C2C] font-medium border-b border-[#E8DDD4] hover:text-[#C9A86C] transition-colors"
                     >
-                      {link.label}
-                    </motion.a>
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="block py-3 text-lg text-[#2C2C2C] font-medium border-b border-[#E8DDD4] hover:text-[#C9A86C] transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.div>
                   ))}
                 </nav>
 
@@ -180,16 +189,21 @@ export function Navigation() {
                   transition={{ delay: 0.3 }}
                   className="space-y-3"
                 >
-                  <button className="w-full py-3 bg-[#C9A86C] text-white rounded-full font-medium hover:bg-[#A8894F] transition-colors">
+                  <Link
+                    href="/book"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block w-full py-3 bg-[#C9A86C] text-white rounded-full font-medium hover:bg-[#A8894F] transition-colors text-center"
+                  >
                     Book Consultation
-                  </button>
-                  <a
-                    href="tel:+442012345678"
+                  </Link>
+                  <Link
+                    href={clinicInfo.telHref}
                     className="flex items-center justify-center gap-2 py-3 text-[#4A4A4A] font-medium"
+                    onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Phone className="w-4 h-4" />
-                    <span>+44 20 1234 5678</span>
-                  </a>
+                    <span>{clinicInfo.phone}</span>
+                  </Link>
                 </motion.div>
               </div>
             </motion.div>

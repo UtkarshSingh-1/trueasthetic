@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -29,4 +29,17 @@ model Post {
   authorId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Appointment {
+  id              String   @id @default(cuid())
+  name            String
+  phone           String
+  service         String
+  appointmentDate String
+  appointmentTime String
+  startAt         DateTime @unique
+  durationMinutes Int      @default(15)
+  notes           String?
+  createdAt       DateTime @default(now())
 }
